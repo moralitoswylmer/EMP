@@ -14,11 +14,18 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: { message: 'Método no permitido' } })
   }
 
-  const apiKey = process.env.GROQ_API_KEY || process.env.VITE_GROQ_API_KEY
+  const apiKey = (
+    process.env.GROQ_API_KEY ||
+    process.env.VITE_GROQ_API_KEY ||
+    ''
+  ).trim()
 
   if (!apiKey || apiKey === 'gsk-tu-clave-aqui') {
     return res.status(500).json({
-      error: { message: 'GROQ_API_KEY no configurada en el servidor.' },
+      error: {
+        message:
+          'GROQ_API_KEY no configurada. En Vercel: Settings → Environment Variables → agrega GROQ_API_KEY con tu clave gsk_... → Redeploy.',
+      },
     })
   }
 

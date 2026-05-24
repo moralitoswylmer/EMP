@@ -15,9 +15,9 @@ export const siteConfig = {
   loaderDuration: 3200,
   chatAvatar: wilmerPhoto,
   pricing: {
-    landing: '$800.000 COP',
-    landingShort: '800 mil pesos colombianos',
-    appWeb: 'desde $10.000.000 COP',
+    landing: '$300.000 COP',
+    landingShort: '300 mil pesos colombianos',
+    appWeb: 'desde $1.000.000 COP',
     enterprise: 'según módulos y alcance (cotización personalizada)',
   },
   timelines: {

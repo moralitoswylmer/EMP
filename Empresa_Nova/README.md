@@ -64,6 +64,40 @@ En el chat verás **"Groq listo"** y al responder **"IA activa · Groq"**.
 
 > No subas `.env` a GitHub.
 
+## Desplegar en Vercel (gratis)
+
+### 1. Subir a GitHub
+
+No subas `.env`. Solo el código.
+
+### 2. Importar en Vercel
+
+1. [vercel.com](https://vercel.com) → **Add New** → **Project** → tu repo.
+2. Si el repo es la carpeta padre, en **Root Directory** pon: `Empresa_Nova`.
+3. Framework: **Vite** (detectado solo).
+
+### 3. Variable de entorno (obligatorio para el chat IA)
+
+Antes del deploy (o después, pero luego **Redeploy**):
+
+| Nombre | Valor | Entornos |
+|--------|--------|----------|
+| `GROQ_API_KEY` | `gsk_xxxxxxxx` (tu clave de [console.groq.com/keys](https://console.groq.com/keys)) | Production, Preview, Development |
+
+- El nombre debe ser exactamente **`GROQ_API_KEY`** (sin `VITE_` en producción).
+- No uses comillas ni espacios al pegar la clave.
+- Después de guardar: **Deployments** → los tres puntos del último deploy → **Redeploy**.
+
+### 4. Comprobar
+
+Abre tu sitio → chat → pregunta algo. No debe salir el error naranja de la API key.
+
+Si sigue fallando:
+
+- Confirma que la clave empieza por `gsk_`.
+- Revisa que el **Root Directory** sea `Empresa_Nova` (donde está la carpeta `api/`).
+- Haz **Redeploy** tras cambiar variables.
+
 ## Build producción
 
 ```bash
